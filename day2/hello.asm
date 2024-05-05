@@ -1,5 +1,5 @@
 BITS 64
-defualt rel
+default rel
 
 section .data
 msg: db "hello world", 0x0A ;message + newline
