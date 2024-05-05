@@ -105,3 +105,16 @@
 ; ->x86-64 (64-bit, early 2000s): Registers extended to 64 bits. EAX became the lower 32 bits of RAX. AX remained the lower 16 bits, AH/AL still functioned. New registers R8–R15 added.
 
 ; ->Key idea: RAX didn’t exist on early CPUs, it was introduced in 64-bit mode. Each new generation preserved the lower parts of older registers so old software could still run.
+
+;EAX RAX AX AL AH are used to perform arithmatic operations
+;so E is the upper 16 and AX is the lower 16 bits but we cant access the E section as AH and AL,But can access AX.
+;mov eax, 0xf4f4ffff here AX = ffff E = f4f4
+;but cant access the E section seperately
+;in an rax consist of R|EAX and R is upper 32 and EAX is lower 32bit and R cant be accessed alone
+
+;we can do this for lots of other reg too
+;AX,CX,DX,BX |eg;CX->CH and CL /DH and DL etc.
+
+
+
+
