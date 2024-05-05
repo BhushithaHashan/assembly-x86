@@ -1,0 +1,13 @@
+# object files
+*.o
+
+# executables / binaries
+hello
+a.out
+*.out
+*.exe
+
+# build directories
+/build/
+bin/
+

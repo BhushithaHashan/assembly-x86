@@ -115,6 +115,13 @@
 ;we can do this for lots of other reg too
 ;AX,CX,DX,BX |eg;CX->CH and CL /DH and DL etc.
 
+General purpose registers
+;RAX EAX etc for mathematical operations
+;RCX etc are for counting like loops and also bitshifting
+;RDX etc are for data I/O cant be used by user programs only for kernal if theres a kernal installed it wont allow it
+;RBX etx for pushing and popping eg:stack
 
-
+stack pointer
+RSP is 64 and ESP is 32 and SP is 16 bit and theres no 8bit ones
+points to anywhere in mem and we decide as user where to point.
 
