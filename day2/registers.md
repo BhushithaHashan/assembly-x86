@@ -86,3 +86,22 @@
 ; AX = bottom quarter (16).
 ; AH/AL = top and bottom of that quarter (8 each).
 
+
+
+; In the early Intel processors like the 8086, the CPU was 16-bit and the main registers such as AX, BX, CX, and DX were each 16 bits wide. To give programmers more flexibility, Intel allowed these 16-bit registers to be divided into two 8-bit halves. For example, AX could be split into AH, the high 8 bits, and AL, the low 8 bits. At this stage, only 16-bit registers existed; there was no EAX or RAX.
+
+; With the introduction of the 80386 in 1985, processors became 32-bit. Intel extended the existing registers instead of replacing them. AX became the lower 16 bits of a new 32-bit register called EAX, and similarly BX became EBX, CX became ECX, and so on. The split into AH and AL still worked, because AX was still the lower 16 bits of EAX. This preserved compatibility with programs written for earlier 16-bit CPUs.
+
+; Later, with the development of the x86-64 architecture in the early 2000s, the registers were extended again to 64 bits. EAX became the lower 32 bits of a new 64-bit register called RAX. The same backward-compatible structure continued: AX was still the lower 16 bits, and AH and AL still referred to the upper and lower halves of AX. At the same time, new registers R8 through R15 were introduced to expand the available set.
+
+; This evolutionary path explains why RAX did not exist on early 8-bit, 16-bit, or 32-bit computers. It was only introduced with 64-bit processors, but its design preserves a direct lineage: AX in 16-bit mode, extended to EAX in 32-bit mode, and finally extended to RAX in 64-bit mode. This design ensured that software written decades earlier could continue to run on newer processors.
+
+
+
+; ->8086 (16-bit, late 1970s): Registers AX, BX, CX, DX, each 16 bits. AX split into AH (high 8 bits) and AL (low 8 bits). No EAX or RAX.
+
+; ->80386 (32-bit, 1985): Registers extended to 32 bits. AX became the lower 16 bits of EAX. AH/AL still worked. Preserved backward compatibility with 16-bit code.
+
+; ->x86-64 (64-bit, early 2000s): Registers extended to 64 bits. EAX became the lower 32 bits of RAX. AX remained the lower 16 bits, AH/AL still functioned. New registers R8–R15 added.
+
+; ->Key idea: RAX didn’t exist on early CPUs, it was introduced in 64-bit mode. Each new generation preserved the lower parts of older registers so old software could still run.
