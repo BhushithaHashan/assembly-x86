@@ -9,7 +9,7 @@ _start:
     sub rax, r8
 
     ;exit(60)
+    mov rdi, rax
     mov rax, 0x3C
-    mov rdi, 0
     syscall
-    
+
