@@ -106,7 +106,7 @@
 
 ; ->Key idea: RAX didn’t exist on early CPUs, it was introduced in 64-bit mode. Each new generation preserved the lower parts of older registers so old software could still run.
 
-;EAX RAX AX AL AH are used to perform arithmatic operations
+;RAX EAX AX AL AH are used to perform arithmatic operations
 ;so E is the upper 16 and AX is the lower 16 bits but we cant access the E section as AH and AL,But can access AX.
 ;mov eax, 0xf4f4ffff here AX = ffff E = f4f4
 ;but cant access the E section seperately
