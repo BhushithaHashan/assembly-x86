@@ -1,7 +1,7 @@
 section .text
     global _start
 _start:
-    mov rax, 0x18
+    mov rax, 0xF
     cmp rax, 0x0
     jl _freezing
     jge _liquid
@@ -18,4 +18,4 @@ _freezing:
 _liquid:
     mov rbx,0x1
     jmp _exit
-    
+
