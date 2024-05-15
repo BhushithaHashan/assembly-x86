@@ -1,9 +1,12 @@
 SA_RESTORER equ 0x04000000
 section .data
-    msg db "ctrl+c singal caught but u cant stope me !!!",10
+    msg db "ctrl+c singal caught with replaced sigaction !!!",10
     msg_len equ $ - msg
+    msg_replace db "sigaction for cntrl+c is set back to terminate from now on",10
+    msg_replace_len equ $ - msg_replace
 section .bss
     counter resb 1
+    old_sigaction resb 152
 section .text
     global _start
 _start:
@@ -26,7 +29,7 @@ _start:
     mov rdi, 2
     mov rsi,rsp
     mov r10,8
-    mov rdx,0
+    mov rdx,old_sigaction
     syscall
     ;clean up the stack 
     add rsp,152
@@ -39,7 +42,8 @@ infinite_loop:
     
 my_handler:
     cmp byte [counter],1
-    je normal_exit
+    ;je normal_exit
+    je replace_sigaction
     inc byte [counter]
     mov rax ,1
     mov rdi ,1
@@ -51,8 +55,20 @@ normal_exit:
     mov rax, 60
     mov rdi,0
     syscall
-
-
+replace_sigaction:
+    mov rax,13
+    mov rdi,2
+    mov rsi,old_sigaction
+    mov r10,8
+    mov rdx,0
+    syscall
+    mov rax,1
+    mov rdi,1
+    mov rsi,msg_replace
+    mov rdx,msg_replace_len
+    syscall
+    ;jmp normal_exit
+    ret
 restorer:
     mov rax,15
     syscall
