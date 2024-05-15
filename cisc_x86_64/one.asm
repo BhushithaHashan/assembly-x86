@@ -2,7 +2,8 @@ SA_RESTORER equ 0x04000000
 section .data
     msg db "ctrl+c singal caught but u cant stope me !!!",10
     msg_len equ $ - msg
-
+section .bss
+    counter resb 1
 section .text
     global _start
 _start:
@@ -37,14 +38,20 @@ infinite_loop:
     jmp infinite_loop
     
 my_handler:
-    mov qword [rsp-8] ,0x1337
+    cmp byte [counter],1
+    je normal_exit
+    inc byte [counter]
     mov rax ,1
     mov rdi ,1
     mov rsi ,msg
     mov rdx ,msg_len
     syscall
-    mov rax ,15
+    ret
+normal_exit:
+    mov rax, 60
+    mov rdi,0
     syscall
+
 
 restorer:
     mov rax,15
