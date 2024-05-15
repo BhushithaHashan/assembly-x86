@@ -4,9 +4,17 @@ section .data
     msg_len equ $ - msg
     msg_replace db "sigaction for cntrl+c is set back to terminate from now on",10
     msg_replace_len equ $ - msg_replace
+    password db "secret",0
+    password_len $ - password
+    msg_prompt db "Enter password to terminate: ",10
+    msg_prompt_len equ $ - msg_prompt
+    msg_fail db "Wrong password. Program continues.",10
+    msg_fail_len equ $ - msg_fail
 section .bss
     counter resb 1
     old_sigaction resb 152
+    password_buff resb 16
+    log_struct resb 32
 section .text
     global _start
 _start:
