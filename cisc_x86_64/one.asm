@@ -5,8 +5,8 @@ section .data
     msg_replace db "sigaction for cntrl+c is set back to terminate from now on",10
     msg_replace_len equ $ - msg_replace
     password db "secret",0
-    password_len $ - password
-    msg_prompt db "Enter password to terminate:"
+    password_len equ $ - password
+    msg_prompt db 10,"Enter password to terminate:"
     msg_prompt_len equ $ - msg_prompt
     msg_fail db "Wrong password. Program continues.",10
     msg_fail_len equ $ - msg_fail
@@ -19,6 +19,7 @@ section .bss
     password_buff resb 16
     log_struct resb 32
     char_count resb 1
+    user_in_len resb 1
 section .text
     global _start
 _start:
@@ -53,6 +54,7 @@ infinite_loop:
     jmp infinite_loop
     
 my_handler:
+    mov byte[char_count] ,0
     xor rax,rax
     mov rax,1
     mov rdi,1
@@ -72,13 +74,28 @@ my_handler:
     mov rsi,password_buff
     mov rdx,16
     syscall
-    mov rcx,[password_len]
-    cmp byte [char_count],rcx
+;user_in_len store
+    mov byte[user_in_len],al
+;check the char count
+    mov rdi,password_len
+    cmp rax,rdi
+    jne wrong_pass_log
+    mov rcx,password_len
+    dec rcx
+password_check_loop:
+    movzx rdx, byte[char_count]
+    cmp rdx,rcx
     jb comp_char
+    je normal_exit
 
 comp_char:
-    
-
+    movzx rax,byte [password_buff+rdx]
+    movzx rdi,byte [password+rdx]
+    inc rdx
+    inc byte[char_count]
+    cmp rax,rdi
+    jne wrong_pass_log
+    je password_check_loop
     ;cmp byte [counter],3
     ;je normal_exit
     je replace_sigaction
@@ -93,6 +110,8 @@ normal_exit:
     mov rax, 60
     mov rdi,0
     syscall
+wrong_pass_log:
+
 replace_sigaction:
     mov rax,13
     mov rdi,2
