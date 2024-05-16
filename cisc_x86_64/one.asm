@@ -67,7 +67,9 @@ my_handler:
     mov rsi,new_line
     mov rdx,new_line_len
     syscall
-    ;taking user in
+;changing default terminal settings
+
+;taking user in
     xor rax,rax
     mov rax,0
     mov rdi,0
@@ -80,6 +82,7 @@ my_handler:
     mov rdi,password_len
     cmp rax,rdi
     jne wrong_pass_log
+;restore default terminal settings 
     mov rcx,password_len
     dec rcx
 password_check_loop:
@@ -111,6 +114,7 @@ normal_exit:
     mov rdi,0
     syscall
 wrong_pass_log:
+
 
 replace_sigaction:
     mov rax,13
