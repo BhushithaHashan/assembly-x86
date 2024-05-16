@@ -20,6 +20,8 @@ section .bss
     log_struct resb 32
     char_count resb 1
     user_in_len resb 1
+    old_terminos resb 64
+    new_terminos resb 64
 section .text
     global _start
 _start:
@@ -68,7 +70,41 @@ my_handler:
     mov rdx,new_line_len
     syscall
 ;changing default terminal settings
+    mov rax,16
+    mov rdi,0
+    mov rsi,0x5401
+    mov rdx,old_terminos
+    syscall
+;copy the old terminos to new 
+    mov rcx ,8
+    mov rsi,old_terminos
+    mov rdi,new_terminos
+    rep movsq
+;copy change the flag to ignore echo
+; | Field      | Offset | Size | Notes                                 |
+; | ---------- | ------ | ---- | ------------------------------------- |
+; | `c_iflag`  | 0      | 4    | input modes, e.g., IXON, INLCR        |
+; | `c_oflag`  | 4      | 4    | output modes, e.g., OPOST             |
+; | `c_cflag`  | 8      | 4    | control modes, e.g., CS8              |
+; | `c_lflag`  | 12     | 4    | local modes, e.g., ECHO, ICANON, ISIG |
+; | `c_line`   | 16     | 1    | line discipline (usually 0)           |
+; | padding    | 17     | 3    | alignment                             |
+; | `c_cc[19]` | 20     | 19   | control characters                    |
+; | padding    | 39     | 1    | alignment                             |
+; | `c_ispeed` | 40     | 4    | input speed                           |
+; | `c_ospeed` | 44     | 4    | output speed                          |
 
+    mov eax ,[old_terminos+12]
+    and eax,~8
+    mov dword[new_terminos+12],eax
+
+;set the new terminos 
+    mov rax,16
+    mov rdi,0
+    mov rsi,0x5402
+    mov rdi,new_terminos
+    syscall
+    
 ;taking user in
     xor rax,rax
     mov rax,0
@@ -83,6 +119,11 @@ my_handler:
     cmp rax,rdi
     jne wrong_pass_log
 ;restore default terminal settings 
+    mov rax,16
+    mov rdi,0
+    mov rsi,0x5402
+    mov rdi,old_terminos
+    
     mov rcx,password_len
     dec rcx
 password_check_loop:
